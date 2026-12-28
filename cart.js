@@ -4,8 +4,10 @@ const chatURL='https://wa.me/5491144383801'
 const stockURL=new URL(chatURL)
 stockURL.searchParams.set('text','Quiero saber el stock')
 const stockLink=$('#fullStock')
-stockLink.href=stockURL.href
-stockLink.innerHTML=icon('chat')+'Consultar stock completo'
+if(stockLink){
+  stockLink.href=stockURL.href
+  stockLink.innerHTML=icon('chat')+'Consultar stock completo'
+}
 const cart=new Map()
 const modal=$('#modal')
 $('#identity').innerHTML='<button class="primary" id="cart">'+icon('cart')+'Mi carrito <b aria-live="polite" id="count">0</b></button>'
