@@ -1,0 +1,15 @@
+{
+  "folders": [
+    {
+      "name": "store.jotita",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      ".datos": true,
+      ".datos-test": true,
+      "*.zip": true
+    }
+  }
+}

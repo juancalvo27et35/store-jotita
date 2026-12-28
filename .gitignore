@@ -1,0 +1,9 @@
+.datos/
+.datos-test/
+
+*.zip
+.env
+.env.*
+node_modules/
+*.log
+/*.png

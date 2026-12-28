@@ -1,0 +1,154 @@
+[
+  [
+    "IGNITE VMIX 40K",
+    32000,
+    "vmix",
+    [
+      "Cherry + Grape",
+      2
+    ],
+    [
+      "Icy Mint / Mentol",
+      2
+    ],
+    [
+      "Kiwi Passion Guava Ice + Strawberry Ice",
+      1
+    ],
+    [
+      "Mango Ice / Passion Fruit Guava",
+      1
+    ],
+    [
+      "Watermelon Ice + Grape Ice",
+      2
+    ],
+    [
+      "Strawberry Grape Ice + Kiwi Watermelon Ice",
+      1
+    ],
+    [
+      "Raspberry / Watermelon Ice",
+      0
+    ]
+  ],
+  [
+    "IGNITE PRISM 21K",
+    30000,
+    "prism",
+    [
+      "Icy Mint",
+      1
+    ],
+    [
+      "Grape Ice",
+      1
+    ],
+    [
+      "Strawberry Ice",
+      1
+    ],
+    [
+      "Watermelon Ice",
+      1
+    ]
+  ],
+  [
+    "ELFBAR ICE KING 40K",
+    36000,
+    "prism",
+    [
+      "Mango Magic",
+      1,
+      5
+    ],
+    [
+      "Melon Grape Menthol",
+      0,
+      "iceking1.webp"
+    ],
+    [
+      "Miami Mint",
+      0,
+      "iceking2.webp"
+    ],
+    [
+      "Peach Mango Watermelon",
+      0,
+      "iceking3.webp"
+    ],
+    [
+      "Cranberry Pineapple",
+      0,
+      "iceking4.webp"
+    ],
+    [
+      "Grape Ice",
+      0,
+      "iceking5.webp"
+    ],
+    [
+      "Sour Strawberry Dragonfruit",
+      0,
+      "iceking6.webp"
+    ]
+  ],
+  [
+    "ELFBAR BC 15K",
+    24000,
+    "elfbarbc",
+    [
+      "Blue Razz Ice",
+      3
+    ],
+    [
+      "Mango Magic",
+      2
+    ],
+    [
+      "Miami Mint",
+      2
+    ],
+    [
+      "Peach Mango Watermelon",
+      3
+    ],
+    [
+      "Watermelon Ice",
+      2
+    ],
+    [
+      "Bubbaloo Grape",
+      3
+    ],
+    [
+      "Strawberry Kiwi",
+      2
+    ],
+    [
+      "Blueberry Ice",
+      2
+    ]
+  ],
+  [
+    "EBCREATE BC PRO 40K",
+    20000,
+    "ebcreate",
+    [
+      "Black Mint",
+      2
+    ],
+    [
+      "Strawberry Kiwi",
+      1
+    ],
+    [
+      "Pineapple POM",
+      1
+    ],
+    [
+      "Blackberry Grape",
+      1
+    ]
+  ]
+]

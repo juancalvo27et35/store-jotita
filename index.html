@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b11">
+<title>store.jotita · Catálogo</title>
+<link rel="icon" href="avatar.webp">
+<link rel="stylesheet" href="style.css">
+<script>
+if(location.protocol==='file:')location.replace('Abrir tienda.html')
+</script>
+<script defer src="app.js"></script>
+<script defer src="session.js"></script>
+
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#inicio"><span data-icon="cart"></span>store<span>.jotita</span></a>
+  <div class="identity" id="identity"></div></div></header>
+<main class="wrap">
+  <div id="error" hidden>Abrí Abrir tienda.html desde esta carpeta.</div>
+  <div id="content" hidden>
+    <section id="hero">
+      <div id="heroText"></div>
+    </section>
+    <div id="listing">
+      <div class="tools">
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Buscar modelo o sabor…" aria-label="Buscar modelo o sabor"></label>
+        <label class="select"><span data-icon="sliders"></span><select aria-label="Filtrar disponibilidad" id="availability"><option value="">Todo el stock</option><option value="yes">En stock</option><option value="no">Sin stock</option><option value="soon">Próximamente</option></select><span data-icon="down"></span></label>
+        <!-- tools -->
+      </div>
+      <div id="chips"></div>
+      <div id="grid"></div>
+    </div>
+
+    <footer><span>store.jotita · Precios en ARS</span><a href="https://www.instagram.com/store.jotita/" target="_blank" rel="noreferrer"><span data-icon="ig"></span>@store.jotita</a></footer>
+  </div>
+</main>
+<dialog id="modal"><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
