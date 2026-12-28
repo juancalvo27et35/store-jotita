@@ -445,7 +445,7 @@ function resetFilters(){
   filter=query=statusFilter=$('#search').value=$('#availability').value=''
 }
 async function load(change){
-  if(local){
+ if(local){
     const prev=JSON.parse(localStorage.getItem(storageKey)||'null')
     const saved=prev?mergeVariants(prev,embedded.stock):embedded.stock
     if(prev && saved!==prev){
@@ -457,9 +457,13 @@ async function load(change){
     if(change)applyChange(change,saved)
     else db=saved
   }else{
-    const res=await fetch('/api',{headers,method:change?'POST':'GET',body:change?JSON.stringify({...change,version:db.version}):undefined})
-    if(!res.headers.get('content-type')?.includes('application/json')){
-      throw Error('No se pudo leer el inventario. Abrí Abrir tienda.html para ver el catálogo local.')
+    // En lugar de llamar a /api (que no existe en Cloudflare), leemos el archivo stock.json
+    const res=await fetch('./stock.json')
+    if(!res.ok)throw Error('No se pudo leer stock.json')
+    const data=await res.json()
+    if(change)applyChange(change,data)
+    else db=data
+  }
     }
     const data=await res.json()
     if(!res.ok)throw Error(data)
