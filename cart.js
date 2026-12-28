@@ -2,7 +2,7 @@ const title='Catálogo'
 const subtitle='STORE.JOTITA'
 const chatURL='https://wa.me/5491144383801'
 const stockURL=new URL(chatURL)
-stockURL.searchParams.set('text','Quiero saber el stock')
+stockURL.searchParams.set('text','Hola, quiero consultar la total disponibilidad de los productos')
 const stockLink=$('#fullStock')
 if(stockLink){
   stockLink.href=stockURL.href
@@ -30,11 +30,18 @@ function reconcile(){
 function summary(){
   const rows=db.items.filter(p=>cart.has(p.id))
   const total=rows.reduce((a,p)=>a+cart.get(p.id)*price(p),0)
+  const orderURL=new URL(chatURL)
+  if(rows.length){
+    const listText=rows.map(p=>'- '+cart.get(p.id)+'x '+p.model+' ('+p.flavor+')').join('\n')
+    orderURL.searchParams.set('text','Hola, quiero:\n'+listText+'\nTotal estimado: '+money(total))
+  }else{
+    orderURL.searchParams.set('text','Hola, quiero consultar por los productos')
+  }
   $('#body').innerHTML='<div class="line"><h2 id="cartHeading">Mi carrito</h2><button data-close aria-label="Cerrar">'+icon('close')+'</button></div>'+
     (rows.length?rows.map(p=>'<article class="cartrow" data-id="'+p.id+'"><div><small>'+esc(p.model)+'</small><h3>'+esc(p.flavor)+'</h3></div>'+selection(p)+'<strong>'+money(cart.get(p.id)*price(p))+'</strong></article>').join('')+
       '<div class="line total"><b>Total estimado</b><b>'+money(total)+'</b></div><button id="clearCart">Vaciar carrito</button>':
       '<p class="nothing">El carrito está vacío.</p>')+
-    '<a class="primary whatsapp" target="_blank" rel="noopener noreferrer" href="'+chatURL+'">'+icon('chat')+'Consultar por WhatsApp</a>'+
+    '<a class="primary whatsapp" target="_blank" rel="noopener noreferrer" href="'+orderURL.href+'">'+icon('chat')+'Consultar por WhatsApp</a>'+
     '<button data-close class="backToGrid">Volver al catálogo</button>'
   if($('#clearCart'))$('#clearCart').onclick=()=>{cart.clear();draw();summary()}
 }
