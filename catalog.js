@@ -11,7 +11,7 @@ function resetFilters(){
   filter=query=statusFilter=$('#search').value=$('#availability').value=''
 }
 async function load(change){
-if(local){
+  if(local){
     const prev=JSON.parse(localStorage.getItem(storageKey)||'null')
     const saved=prev?mergeVariants(prev,embedded.stock):embedded.stock
     if(prev && saved!==prev){
@@ -25,7 +25,35 @@ if(local){
   }else{
     const res=await fetch('./stock.json')
     if(!res.ok)throw Error('No se pudo leer stock.json')
-    const data=await res.json()
+    const raw=await res.json()
+    let data
+    if(Array.isArray(raw)){
+      const items=[]
+      let n=1
+      raw.forEach(([model,price,prefix,...variants])=>{
+        variants.forEach((v,i)=>{
+          const flavor=v[0]
+          const qty=Number(v[1]||0)
+          const extra=v[2]
+          const img=typeof extra==='string'
+            ? './img/'+extra
+            : './img/'+prefix+(typeof extra==='number'?extra:(i+1))+'.webp'
+          items.push({
+            id:String(n++),
+            kind:'Vapeadores',
+            model,
+            flavor,
+            price,
+            qty,
+            img,
+            photo:img
+          })
+        })
+      })
+      data={version:1,items}
+    }else{
+      data=raw
+    }
     if(change)applyChange(change,data)
     else db=data
   }
