@@ -29,7 +29,7 @@ if(local){
     if(change)applyChange(change,data)
     else db=data
   }
-  }
+  
   db.items=db.items.filter(p=>p.kind==='Vapeadores')
   $('#content').hidden=false
   draw()
