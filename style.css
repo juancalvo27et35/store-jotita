@@ -203,3 +203,11 @@ dialog{padding:16px}
 #body .whatsapp{width:100%;background:#077647;font-size:15px;padding:0 10px}
 #body .whatsapp svg,#fullStock svg{flex-shrink:0;width:20px;height:20px}
 .backToGrid{color:#c1c9db;width:100%;padding:16px 0 0;font-size:14px}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #0b0e14; /* Mismo color oscuro de fondo para que no se transparente */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Línea sutil abajo */
+}
